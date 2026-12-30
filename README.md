@@ -1,6 +1,6 @@
 # mc
 
-`mc` provides a command-line client to interact with Amazon S3 and S3-compatible object storage services (e.g. Cloudflare R2, Backblaze B2, MinIO, etc.) It offers a Unix-like command based interface to interact with S3, implementing commands like ls, cat, cp, find etc.
+`mc` provides a command-line client to interact with Amazon S3 and S3-compatible object storage services (e.g. Cloudflare R2, Backblaze B2, RustFS, etc.) It offers a Unix-like command based interface to interact with S3, implementing commands like ls, cat, cp, find etc.
 
 It provides the following commands:
 
@@ -37,7 +37,7 @@ It provides the following commands:
   watch      listen for object notification events
 ```
 
-It is based on the last open-source version of the [Minio client](https://github.com/minio/mc), but is actively maintained and tested with a wide variety of S3-compatible services. See [compatibility](#compatibility) for more information.
+It is based on the last open-source version of the [MinIO client](https://github.com/minio/mc), but is actively maintained and tested with a wide variety of S3-compatible services. See [compatibility](#compatibility) for more information.
 
 ## Installation
 
@@ -118,4 +118,4 @@ There are a few differences between mc and the original Minio client:
 
 ## License
 
-`mc` is licensed under  the GNU AGPLv3 license that can be found in the [LICENSE](https://github.com/supriyo-biswas/mc/blob/master/LICENSE) file, which is the same license as the original MinIO client.
+`mc` is licensed under the GNU AGPLv3 license that can be found in the [LICENSE](https://github.com/supriyo-biswas/mc/blob/master/LICENSE) file, which is the same license as the original MinIO client.
