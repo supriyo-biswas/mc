@@ -44,7 +44,7 @@ access_key="${MC_TEST_ACCESS_KEY:-mc-integration}"
 secret_key="${MC_TEST_SECRET_KEY:-mc-integration-secret}"
 
 MINIO_LEGACY_IMAGE="${MINIO_LEGACY_IMAGE:-cgr.dev/chainguard/minio:latest}"
-RUSTFS_IMAGE="${RUSTFS_IMAGE:-rustfs/rustfs:1.0.0}"
+RUSTFS_IMAGE="${RUSTFS_IMAGE:-rustfs/rustfs:1.1.0}"
 GARAGE_IMAGE="${GARAGE_IMAGE:-dxflrs/garage:v2.3.0}"
 SEAWEEDFS_IMAGE="${SEAWEEDFS_IMAGE:-chrislusf/seaweedfs:4.47}"
 VERSITYGW_IMAGE="${VERSITYGW_IMAGE:-versity/versitygw:v1.8.0}"
