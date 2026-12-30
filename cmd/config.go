@@ -103,11 +103,6 @@ func mustGetMcConfigPath() string {
 	return path
 }
 
-// newMcConfig - initializes a new version '10' config.
-func newMcConfig() *configV10 {
-	return newConfigV10()
-}
-
 // loadMcConfigCached - returns loadMcConfig with a closure for config cache.
 func loadMcConfigFactory() func() (*configV10, *probe.Error) {
 	// Load once and cache in a closure.

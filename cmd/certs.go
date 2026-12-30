@@ -34,27 +34,6 @@ func getCertsDir() (string, *probe.Error) {
 	return filepath.Join(p, globalMCCertsDir), nil
 }
 
-// isCertsDirExists - verify if certs directory exists.
-func isCertsDirExists() bool {
-	certsDir, err := getCertsDir()
-	fatalIf(err.Trace(), "Unable to determine certs folder.")
-	if _, e := os.Stat(certsDir); e != nil {
-		return false
-	}
-	return true
-}
-
-func createCertsDir() *probe.Error {
-	p, err := getCertsDir()
-	if err != nil {
-		return err.Trace()
-	}
-	if e := os.MkdirAll(p, 0o700); e != nil {
-		return probe.NewError(e)
-	}
-	return nil
-}
-
 // getCAsDir - return the full path of CAs dir
 func getCAsDir() (string, *probe.Error) {
 	p, err := getCertsDir()
@@ -71,16 +50,6 @@ func mustGetCAsDir() string {
 		return ""
 	}
 	return p
-}
-
-// isCAsDirExists - verify if CAs directory exists.
-func isCAsDirExists() bool {
-	CAsDir, err := getCAsDir()
-	fatalIf(err.Trace(), "Unable to determine CAs folder.")
-	if _, e := os.Stat(CAsDir); e != nil {
-		return false
-	}
-	return true
 }
 
 // createCAsDir - create CAs folder

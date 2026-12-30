@@ -254,37 +254,6 @@ func migrate() {
 	migrateShare()
 }
 
-// initMC - initialize 'mc'.
-func initMC() {
-	// Check if mc config exists.
-	if !isMcConfigExists() {
-		err := saveMcConfig(newMcConfig())
-		fatalIf(err.Trace(), "Unable to save new mc config.")
-
-		if !globalQuiet && !globalJSON {
-			console.Infoln("Configuration written to `" + mustGetMcConfigPath() + "`. Please update your access credentials.")
-		}
-	}
-
-	// Check if mc share directory exists.
-	if !isShareDirExists() {
-		initShareConfig()
-	}
-
-	// Check if certs dir exists
-	if !isCertsDirExists() {
-		fatalIf(createCertsDir().Trace(), "Unable to create `CAs` directory.")
-	}
-
-	// Check if CAs dir exists
-	if !isCAsDirExists() {
-		fatalIf(createCAsDir().Trace(), "Unable to create `CAs` directory.")
-	}
-
-	// Load all authority certificates present in CAs dir
-	loadRootCAs()
-}
-
 func getShellName() (string, bool) {
 	shellName := os.Getenv("SHELL")
 	if shellName != "" || runtime.GOOS == "windows" {
@@ -362,8 +331,8 @@ func registerBefore(ctx *cli.Context) error {
 	// Migrate any old version of config / state files to newer format.
 	migrate()
 
-	// Initialize default config files.
-	initMC()
+	// Load all authority certificates present in CAs dir, if any.
+	loadRootCAs()
 
 	// Check if config can be read.
 	checkConfig()

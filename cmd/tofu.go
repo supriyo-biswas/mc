@@ -152,6 +152,9 @@ func promptTrustSelfSignedCert(ctx context.Context, endpoint, alias string) (*x5
 	}
 
 	certPEM := pem.EncodeToMemory(&pem.Block{Type: "CERTIFICATE", Bytes: peerCert.Raw})
+	if err := createCAsDir(); err != nil {
+		return nil, err.Trace(mustGetCAsDir())
+	}
 	if e = os.WriteFile(filepath.Join(mustGetCAsDir(), alias+".crt"), certPEM, 0o644); e != nil {
 		return nil, probe.NewError(e)
 	}

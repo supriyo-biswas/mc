@@ -18,6 +18,8 @@
 package cmd
 
 import (
+	"errors"
+	"os"
 	"sync"
 
 	"github.com/supriyo-biswas/mc/pkg/probe"
@@ -59,7 +61,8 @@ func newConfigV10() *configV10 {
 	return cfg
 }
 
-// loadConfigV10 - loads a new config.
+// loadConfigV10 - loads the config from disk. A missing config file is not an
+// error, an empty config is returned and nothing is written until it is saved.
 func loadConfigV10() (*configV10, *probe.Error) {
 	cfgMutex.RLock()
 	defer cfgMutex.RUnlock()
@@ -69,8 +72,11 @@ func loadConfigV10() (*configV10, *probe.Error) {
 		return cacheCfgV10, nil
 	}
 
-	if !isMcConfigExists() {
-		return nil, errInvalidArgument().Trace()
+	if _, e := os.Stat(mustGetMcConfigPath()); e != nil {
+		if errors.Is(e, os.ErrNotExist) {
+			return newConfigV10(), nil
+		}
+		return nil, probe.NewError(e)
 	}
 
 	// Initialize a new config loader.
