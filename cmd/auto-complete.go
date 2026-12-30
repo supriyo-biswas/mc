@@ -220,7 +220,6 @@ var completeCmds = map[string]complete.Predictor{
 	"/lock/info":       s3Completer,
 
 	"/share/download": s3Completer,
-	"/share/list":     nil,
 	"/share/upload":   s3Completer,
 
 	"/ilm/list":    s3Complete{deepLevel: 2},

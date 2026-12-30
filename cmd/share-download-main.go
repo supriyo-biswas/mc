@@ -123,14 +123,6 @@ func doShareDownloadURL(ctx context.Context, targetURL, versionID string, isRecu
 		return err.Trace(targetURL)
 	}
 
-	// Load previously saved upload-shares. Add new entries and write it back.
-	shareDB := newShareDBV1()
-	shareDownloadsFile := getShareDownloadsFile()
-	err = shareDB.Load(shareDownloadsFile)
-	if err != nil {
-		return err.Trace(shareDownloadsFile)
-	}
-
 	// Channel which will receive objects whose URLs need to be shared
 	objectsCh := make(chan *ClientContent)
 
@@ -184,19 +176,14 @@ func doShareDownloadURL(ctx context.Context, targetURL, versionID string, isRecu
 			return err.Trace(objectURL, "expiry="+expiry.String())
 		}
 
-		// Make new entries to shareDB.
-		contentType := "" // Not useful for download shares.
-		shareDB.Set(objectURL, shareURL, expiry, contentType)
 		printMsg(shareMessage{
-			ObjectURL:   objectURL,
-			ShareURL:    shareURL,
-			TimeLeft:    expiry,
-			ContentType: contentType,
+			ObjectURL: objectURL,
+			ShareURL:  shareURL,
+			TimeLeft:  expiry,
 		})
 	}
 
-	// Save downloads and return.
-	return shareDB.Save(shareDownloadsFile)
+	return nil
 }
 
 // main for share download.
@@ -210,9 +197,6 @@ func mainShareDownload(cliCtx *cli.Context) error {
 
 	// check input arguments.
 	checkShareDownloadSyntax(ctx, cliCtx, encKeyDB)
-
-	// Initialize share config folder.
-	initShareConfig()
 
 	// Additional command speific theme customization.
 	shareSetColor()

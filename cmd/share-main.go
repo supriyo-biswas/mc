@@ -18,12 +18,7 @@
 package cmd
 
 import (
-	"os"
-	"path/filepath"
-
 	"github.com/minio/cli"
-	"github.com/minio/pkg/v3/console"
-	"github.com/supriyo-biswas/mc/pkg/probe"
 )
 
 var shareFlags = []cli.Flag{}
@@ -31,7 +26,6 @@ var shareFlags = []cli.Flag{}
 var shareSubcommands = []cli.Command{
 	shareDownload,
 	shareUpload,
-	shareList,
 }
 
 // Share documents via URL.
@@ -43,22 +37,6 @@ var shareCmd = cli.Command{
 	Flags:           append(shareFlags, globalFlags...),
 	HideHelpCommand: true,
 	Subcommands:     shareSubcommands,
-}
-
-// migrateShare migrate to newest version sequentially.
-func migrateShare() {
-	if !isShareDirExists() {
-		return
-	}
-
-	// Shared URLs are now managed by sub-commands. So delete any old URLs file if found.
-	oldShareFile := filepath.Join(mustGetShareDir(), "urls.json")
-	if _, e := os.Stat(oldShareFile); e == nil {
-		// Old file exits.
-		e := os.Remove(oldShareFile)
-		fatalIf(probe.NewError(e), "Unable to delete old `"+oldShareFile+"`.")
-		console.Infof("Removed older version of share `%s` file.\n", oldShareFile)
-	}
 }
 
 // mainShare - main handler for mc share command.

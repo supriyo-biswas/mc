@@ -43,9 +43,8 @@ const (
 	globalMCCertsDir   = "certs"
 	globalMCCAsDir     = "CAs"
 
-	// session config and shared urls related constants
+	// session config related constants
 	globalSessionDir           = "session"
-	globalSharedURLsDataDir    = "share"
 	globalSessionConfigVersion = "8"
 
 	// Profile directory for dumping profiler outputs.

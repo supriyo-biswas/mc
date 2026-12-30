@@ -249,9 +249,6 @@ func migrate() {
 
 	// Migrate config files if any.
 	migrateConfig()
-
-	// Migrate shared urls if any.
-	migrateShare()
 }
 
 func getShellName() (string, bool) {

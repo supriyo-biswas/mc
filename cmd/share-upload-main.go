@@ -134,21 +134,6 @@ func makeCurlCmd(key, postURL string, isRecursive bool, uploadInfo map[string]st
 	return curlCommand, nil
 }
 
-// save shared URL to disk.
-func saveSharedURL(objectURL, shareURL string, expiry time.Duration, contentType string) *probe.Error {
-	// Load previously saved upload-shares.
-	shareDB := newShareDBV1()
-	if err := shareDB.Load(getShareUploadsFile()); err != nil {
-		return err.Trace(getShareUploadsFile())
-	}
-
-	// Make new entries to uploadsDB.
-	shareDB.Set(objectURL, shareURL, expiry, contentType)
-	shareDB.Save(getShareUploadsFile())
-
-	return nil
-}
-
 // doShareUploadURL uploads files to the target.
 func doShareUploadURL(ctx context.Context, objectURL string, isRecursive bool, expiry time.Duration, contentType string) *probe.Error {
 	clnt, err := newClient(objectURL)
@@ -178,8 +163,7 @@ func doShareUploadURL(ctx context.Context, objectURL string, isRecursive bool, e
 		ContentType: contentType,
 	})
 
-	// save shared URL to disk.
-	return saveSharedURL(objectURL, curlCmd, expiry, contentType)
+	return nil
 }
 
 // main for share upload command.
@@ -189,9 +173,6 @@ func mainShareUpload(cliCtx *cli.Context) error {
 
 	// check input arguments.
 	checkShareUploadSyntax(cliCtx)
-
-	// Initialize share config folder.
-	initShareConfig()
 
 	// Additional command speific theme customization.
 	shareSetColor()
